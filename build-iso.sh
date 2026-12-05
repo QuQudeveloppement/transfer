@@ -29,7 +29,7 @@ if [ ! -d "$LB_SRC/.git" ]; then
   git clone --depth 1 https://salsa.debian.org/live-team/live-build.git "$LB_SRC"
 fi
 export LIVE_BUILD="$LB_SRC"
-export PATH="$LB_SRC/frontend:$LB_SRC/scripts/build:$PATH"
+export PATH="$LB_SRC/frontend:$PATH"
 echo "live-build utilisé : $(command -v lb)"
 
 umount -R build/chroot 2>/dev/null || true
