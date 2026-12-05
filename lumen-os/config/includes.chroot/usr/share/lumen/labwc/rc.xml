@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <theme>
+    <name>Lumen</name>
+    <cornerRadius>16</cornerRadius>
+    <font place="ActiveWindow"><name>Inter</name><size>10</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>Inter</name><size>10</size><weight>bold</weight></font>
+  </theme>
+  <core><gap>8</gap></core>
+  <titlebar><layout>icon:iconify,max,close</layout><showTitle>yes</showTitle></titlebar>
+  <snapping><range>12</range><topMaximize>yes</topMaximize></snapping>
+  <keyboard>
+    <default />
+    <keybind key="W-space"><action name="Execute" command="lumen-shell --cmd spotlight" /></keybind>
+    <keybind key="W-c"><action name="Execute" command="lumen-shell --cmd control" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="foot" /></keybind>
+    <keybind key="W-e"><action name="Execute" command="thunar" /></keybind>
+    <keybind key="W-q"><action name="Close" /></keybind>
+    <keybind key="A-Tab"><action name="NextWindow" /></keybind>
+  </keyboard>
+  <windowRules>
+    <windowRule identifier="lumen-shell">
+      <serverDecoration>no</serverDecoration>
+      <skipTaskbar>yes</skipTaskbar>
+      <action name="ToggleAlwaysOnTop" />
+    </windowRule>
+  </windowRules>
+  <margin top="32" bottom="0" left="0" right="0" />
+</labwc_config>

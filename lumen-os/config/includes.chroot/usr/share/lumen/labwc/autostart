@@ -1,0 +1,4 @@
+mkdir -p "$HOME/.cache/lumen"
+[ -f "$HOME/.cache/lumen/wall.png" ] || QT_QPA_PLATFORM=offscreen lumen-shell --wallpaper "$HOME/.cache/lumen/wall.png"
+swaybg -i "$HOME/.cache/lumen/wall.png" -m fill >/dev/null 2>&1 &
+lumen-shell >/tmp/lumen-shell.log 2>&1 &

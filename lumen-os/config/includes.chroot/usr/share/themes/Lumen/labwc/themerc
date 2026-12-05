@@ -1,0 +1,26 @@
+# Thème Lumen : barre de titre haute, titre centré, coins arrondis, ombre douce.
+border.width: 1
+padding.width: 10
+padding.height: 11
+window.titlebar.gradient: none
+window.label.text.justify: center
+window.active.border.color: #ffffff40
+window.inactive.border.color: #ffffff1a
+window.active.title.bg.color: #1b1d2cf2
+window.inactive.title.bg.color: #1b1d2cc4
+window.active.label.text.color: #ffffffee
+window.inactive.label.text.color: #ffffff77
+window.button.width: 26
+window.button.spacing: 4
+window.active.shadow.size: 40
+window.inactive.shadow.size: 18
+window.active.shadow.color: #00000066
+window.inactive.shadow.color: #00000033
+menu.items.bg.color: #1b1d2cf0
+menu.items.text.color: #ffffff
+menu.items.active.bg.color: #0a84ff
+menu.items.active.text.color: #ffffff
+menu.border.color: #ffffff2a
+osd.bg.color: #1b1d2cf0
+osd.label.text.color: #ffffff
+osd.border.color: #ffffff2a

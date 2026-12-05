@@ -1,0 +1,8 @@
+#!/bin/sh
+# Session Lumen OS : labwc (compositeur Wayland) + Lumen Shell.
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=Lumen
+export QT_QPA_PLATFORM=wayland
+export MOZ_ENABLE_WAYLAND=1
+export XCURSOR_SIZE=24
+exec labwc -C /usr/share/lumen/labwc
