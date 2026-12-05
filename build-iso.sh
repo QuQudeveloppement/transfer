@@ -12,8 +12,10 @@ apt-get update
 apt-get install -y live-build debootstrap squashfs-tools xorriso
 
 umount -R build/chroot 2>/dev/null || true
+[ -d build/cache ] && mv build/cache .lb-cache
 rm -rf build
 mkdir build
+[ -d .lb-cache ] && mv .lb-cache build/cache
 cp -r config build/config-src
 cd build
 
@@ -22,7 +24,7 @@ lb config \
   --distribution trixie --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
   --mirror-bootstrap "$MIROIR" --mirror-chroot "$MIROIR" --mirror-binary "$MIROIR" \
-  --binary-images iso-hybrid --debian-installer none \
+  --binary-images iso-hybrid --debian-installer false \
   --apt-recommends false --security false \
   --firmware-chroot false --firmware-binary false --initsystem systemd \
   --iso-application "Lumen OS" --iso-volume "LUMEN_OS" \
