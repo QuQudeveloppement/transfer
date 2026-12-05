@@ -12,6 +12,17 @@ LIBRE=$(df --output=avail -BG . | tail -1 | tr -dc '0-9')
 apt-get update
 apt-get install -y git debootstrap squashfs-tools xorriso live-build debian-archive-keyring
 
+# Clé de signature Debian : celle de Mint/Ubuntu est trop ancienne pour Debian 13 (trixie).
+KR=/usr/share/keyrings/debian-archive-keyring.gpg
+if ! gpg --no-default-keyring --keyring "$KR" --list-keys 2>/dev/null | grep -qi trixie; then
+  echo "Mise à jour de la clé Debian..."
+  POOL=http://deb.debian.org/debian/pool/main/d/debian-archive-keyring/
+  DEB=$(wget -qO- "$POOL" | grep -o 'debian-archive-keyring_[0-9.]*_all\.deb' | sort -uV | tail -1)
+  [ -n "$DEB" ] || { echo "Impossible de trouver la clé Debian sur le réseau."; exit 1; }
+  wget -q -O /tmp/debian-archive-keyring.deb "$POOL$DEB"
+  dpkg -i /tmp/debian-archive-keyring.deb
+fi
+
 # Version récente de live-build (celle de Debian), car celle de Mint/Ubuntu est trop ancienne.
 LB_SRC="$RACINE/.live-build-src"
 if [ ! -d "$LB_SRC/.git" ]; then
