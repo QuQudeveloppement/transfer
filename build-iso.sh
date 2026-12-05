@@ -10,7 +10,7 @@ LIBRE=$(df --output=avail -BG . | tail -1 | tr -dc '0-9')
 [ "$LIBRE" -ge 12 ] || { echo "Il faut au moins 12 Go libres (il y en a $LIBRE)."; exit 1; }
 
 apt-get update
-apt-get install -y git debootstrap squashfs-tools xorriso live-build
+apt-get install -y git debootstrap squashfs-tools xorriso live-build debian-archive-keyring
 
 # Version récente de live-build (celle de Debian), car celle de Mint/Ubuntu est trop ancienne.
 LB_SRC="$RACINE/.live-build-src"
