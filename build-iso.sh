@@ -4,12 +4,22 @@
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Lance ce script avec sudo."; exit 1; }
 cd "$(dirname "$0")"
+RACINE="$(pwd)"
 
 LIBRE=$(df --output=avail -BG . | tail -1 | tr -dc '0-9')
 [ "$LIBRE" -ge 12 ] || { echo "Il faut au moins 12 Go libres (il y en a $LIBRE)."; exit 1; }
 
 apt-get update
-apt-get install -y live-build debootstrap squashfs-tools xorriso
+apt-get install -y git debootstrap squashfs-tools xorriso live-build
+
+# Version récente de live-build (celle de Debian), car celle de Mint/Ubuntu est trop ancienne.
+LB_SRC="$RACINE/.live-build-src"
+if [ ! -d "$LB_SRC/.git" ]; then
+  git clone --depth 1 https://salsa.debian.org/live-team/live-build.git "$LB_SRC"
+fi
+export LIVE_BUILD="$LB_SRC"
+export PATH="$LB_SRC/frontend:$LB_SRC/scripts/build:$PATH"
+echo "live-build utilisé : $(command -v lb)"
 
 umount -R build/chroot 2>/dev/null || true
 [ -d build/cache ] && mv build/cache .lb-cache
@@ -24,7 +34,7 @@ lb config \
   --distribution trixie --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
   --mirror-bootstrap "$MIROIR" --mirror-chroot "$MIROIR" --mirror-binary "$MIROIR" \
-  --binary-images iso-hybrid --debian-installer false \
+  --binary-images iso-hybrid --debian-installer none \
   --apt-recommends false --security false \
   --firmware-chroot false --firmware-binary false --initsystem systemd \
   --iso-application "Lumen OS" --iso-volume "LUMEN_OS" \
