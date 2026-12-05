@@ -2,8 +2,6 @@
 
 cat > build-iso.sh <<'EOF'
 #!/usr/bin/env bash
-# Construit l'ISO Lumen OS (Debian 13 minimal + Lumen Shell).
-# Usage : sudo ./build-iso.sh
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Lance ce script avec sudo."; exit 1; }
 cd "$(dirname "$0")"
