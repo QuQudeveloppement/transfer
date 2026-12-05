@@ -17,13 +17,14 @@ mkdir build
 cp -r config build/config-src
 cd build
 
-MIROIR=http://deb.debian.org/debian/
+MIROIR=http://deb.debian.org/debian
 lb config \
   --distribution trixie --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
   --mirror-bootstrap "$MIROIR" --mirror-chroot "$MIROIR" --mirror-binary "$MIROIR" \
   --binary-images iso-hybrid --debian-installer none \
   --apt-recommends false --security false \
+  --firmware-chroot false --firmware-binary false \
   --iso-application "Lumen OS" --iso-volume "LUMEN_OS" \
   --bootappend-live "boot=live components quiet splash username=lumen locales=fr_FR.UTF-8 keyboard-layouts=fr timezone=Europe/Paris"
 
